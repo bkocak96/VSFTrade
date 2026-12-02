@@ -1,0 +1,21 @@
+{
+  "name": "VSF // Trade",
+  "short_name": "VSF Trade",
+  "description": "Modular trading terminal for Technical Analysis, Fundamental & On-Chain Data, Risk Management, and Price Action Class.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080D",
+  "theme_color": "#06080D",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/vsftrade-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

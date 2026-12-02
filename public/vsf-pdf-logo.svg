@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VSF // Trade">
+  <defs>
+    <linearGradient id="vsfPdfEmerald" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="500" height="500" rx="112" fill="#090D16" stroke="#1E293B" stroke-width="10"/>
+  <text x="56" y="314" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="162" font-weight="800" letter-spacing="-3" fill="#FFFFFF">VSF</text>
+  <polygon points="356,324 388,188 412,188 380,324" fill="url(#vsfPdfEmerald)"/>
+  <polygon points="396,324 428,188 452,188 420,324" fill="url(#vsfPdfEmerald)"/>
+</svg>

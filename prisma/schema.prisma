@@ -1,0 +1,352 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TechAnalysis {
+  id          String   @id @default(uuid())
+  category    String   @default("ALTCOINS")
+  ticker      String
+  date        DateTime
+  status      String
+  note        String   @db.Text
+  attachments String[]
+}
+
+model Fundamental {
+  id          String   @id @default(uuid())
+  asset       String
+  date        DateTime
+  note        String   @db.Text
+  attachments String[]
+}
+
+model PaTopic {
+  id        String       @id @default(uuid())
+  title     String
+  order     Int          @default(0)
+  materials PaMaterial[]
+}
+
+model PaMaterial {
+  id          String   @id @default(uuid())
+  title       String
+  type        String
+  content     String?  @db.Text
+  fileUrl     String   @default("")
+  attachments String[] @default([])
+  isFavorite  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  topicId     String
+  topic       PaTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+}
+
+model TradingViewScript {
+  id          String   @id @default(uuid())
+  title       String
+  description String?  @db.Text
+  code        String   @db.Text
+  fileUrl     String   @default("")
+  attachments String[] @default([])
+  isFavorite  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model PortfolioHolding {
+  id           String                 @id @default(uuid())
+  ticker       String                 @unique
+  category     String                 @default("CRYPTO")
+  quantity     Float
+  avgCostUsd   Float                  @default(0)
+  addedDate    DateTime               @default(now())
+  transactions PortfolioTransaction[]
+}
+
+model PortfolioTransaction {
+  id           String           @id @default(uuid())
+  holdingId    String
+  holding      PortfolioHolding @relation(fields: [holdingId], references: [id], onDelete: Cascade)
+  ticker       String
+  category     String           @default("CRYPTO")
+  type         String           @default("BUY")
+  quantity     Float
+  unitPriceUsd Float
+  date         DateTime         @default(now())
+  note         String?          @db.Text
+  createdAt    DateTime         @default(now())
+
+  @@index([holdingId, date])
+  @@index([ticker, date])
+}
+
+model FaSafetyScoreHistory {
+  id         String   @id @default(uuid())
+  ticker     String
+  category   String   @default("Stocks")
+  reportDate String
+  score      Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([ticker, reportDate])
+  @@index([ticker, reportDate])
+}
+
+model MarketDataSync {
+  id              String    @id @default(uuid())
+  symbol          String
+  source          String    @default("BINANCE_SPOT")
+  category        String    @default("CRYPTO")
+  timeframe       String
+  firstCandleTime DateTime?
+  lastCandleTime  DateTime?
+  totalCandles    Int       @default(0)
+  lastSyncedAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([symbol, timeframe, source])
+}
+
+model MarketCandle {
+  id          String   @id @default(uuid())
+  symbol      String
+  timeframe   String
+  openTime    DateTime
+  open        Float
+  high        Float
+  low         Float
+  close       Float
+  volume      Float
+  quoteVolume Float?
+  tradesCount Int?
+
+  @@unique([symbol, timeframe, openTime])
+  @@index([symbol, timeframe, openTime])
+}
+
+model BacktestStrategy {
+  id                         String        @id @default(uuid())
+  name                       String
+  strategyCode               String        @default("PA_CUSTOM")
+  type                       String        @default("NATIVE_PA")
+  htfTimeframe               String        @default("4h")
+  ltfTimeframe               String        @default("15m")
+  mltfTimeframe              String?       @default("15m")
+  marketRegimeFilter         String        @default("ALL")
+  confirmationRequirement    String        @default("MANDATORY_LTF_CONFIRMATION")
+  entryRules                 String        @default("") @db.Text
+  exitRules                  String        @default("") @db.Text
+  riskPerTradePct            Float         @default(1.0)
+  counterTrendRiskMultiplier Float         @default(0.5)
+  allowCounterTrend          Boolean       @default(true)
+  scalingRuleJson            Json?
+  partialTpRuleJson          Json?
+  pineScriptId               String?
+  tags                       String[]      @default([])
+  createdAt                  DateTime        @default(now())
+  updatedAt                  DateTime        @updatedAt
+  runs                       BacktestRun[]
+  livetestTrades             LivetestTrade[]
+}
+
+model BacktestRun {
+  id                     String            @id @default(uuid())
+  strategyId             String?
+  strategy               BacktestStrategy? @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  name                   String
+  strategyCode           String            @default("PA_SWEEP_MSB_FVG")
+  symbol                 String
+  category               String            @default("CRYPTO")
+  executionTf            String            @default("15m")
+  htfBiasTf              String?           @default("4h")
+  startDate              DateTime
+  endDate                DateTime
+  strategyParams         Json?
+  initialCapital         Float             @default(10000)
+  riskPerTradePct        Float             @default(1.0)
+  feePct                 Float             @default(0.04)
+  slippagePct            Float             @default(0.02)
+  totalTrades            Int               @default(0)
+  winCount               Int               @default(0)
+  lossCount              Int               @default(0)
+  beCount                Int               @default(0)
+  winRatePct             Float             @default(0)
+  totalNetR              Float             @default(0)
+  finalCapital           Float             @default(10000)
+  netProfitUsd           Float             @default(0)
+  netProfitPct           Float             @default(0)
+  profitFactor           Float             @default(0)
+  expectancyR            Float             @default(0)
+  avgPlannedRR           Float             @default(0)
+  avgWinR                Float             @default(0)
+  avgLossR               Float             @default(0)
+  maxDrawdownR           Float             @default(0)
+  maxDrawdownPct         Float             @default(0)
+  recoveryFactor         Float             @default(0)
+  maxConsecutiveWins     Int               @default(0)
+  maxConsecutiveLosses   Int               @default(0)
+  sharpeRatio            Float             @default(0)
+  sqnScore               Float             @default(0)
+  withTrendTrades        Int               @default(0)
+  withTrendWinRatePct    Float             @default(0)
+  withTrendNetR          Float             @default(0)
+  counterTrendTrades     Int               @default(0)
+  counterTrendWinRatePct Float             @default(0)
+  counterTrendNetR       Float             @default(0)
+  rangeNeutralTrades     Int               @default(0)
+  rangeNeutralWinRatePct Float             @default(0)
+  rangeNeutralNetR       Float             @default(0)
+  breakerWinRatePct      Float             @default(0)
+  mitigationWinRatePct   Float             @default(0)
+  sfpWinRatePct          Float             @default(0)
+  equityCurveJson        Json?
+  notes                  String?           @db.Text
+  attachments            String[]          @default([])
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  trades                 BacktestTrade[]
+}
+
+model BacktestTrade {
+  id               String      @id @default(uuid())
+  runId            String
+  run              BacktestRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  tradeIndex       Int         @default(1)
+  direction        String
+  marketTrend      String      @default("BULLISH")
+  htfTrend         String?
+  trendAlignment   String      @default("WITH_TREND")
+  signalTime       DateTime?
+  entryTime        DateTime
+  exitTime         DateTime?
+  barsHeld         Int         @default(0)
+  session          String      @default("NY_AM")
+  dayOfWeek        String      @default("MON")
+  htfState         String?
+  htfPoiType       String?
+  rangeQuarter     String?
+  retracementMode  String?
+  msbBreakType     String?
+  confirmationType String      @default("NONE_BLIND")
+  entryMode        String      @default("SINGLE_LIMIT")
+  scaledFillsJson  Json?
+  triggerRule      String      @default("")
+  paSetupTags      String[]    @default([])
+  entryPrice       Float
+  slPrice          Float
+  tpPrice          Float
+  tp1Price         Float?
+  tp2Price         Float?
+  tp3Price         Float?
+  partialExitsJson Json?
+  exitPrice        Float
+  stopDistancePct  Float?
+  exitReason       String      @default("TP_HIT")
+  outcome          String      @default("WIN")
+  plannedRR        Float       @default(2.0)
+  realizedR        Float       @default(0)
+  maeR             Float?
+  mfeR             Float?
+  pnlUsd           Float       @default(0)
+  pnlPct           Float       @default(0)
+  balanceAfter     Float?
+  setupGrade       String      @default("A")
+  mistakeTag       String      @default("NONE")
+  beforeChartUrl   String?
+  afterChartUrl    String?
+  note             String?     @db.Text
+  createdAt        DateTime    @default(now())
+
+  @@index([runId, tradeIndex])
+  @@index([trendAlignment])
+  @@index([confirmationType])
+}
+
+model LivetestTrade {
+  id               String            @id @default(uuid())
+  tradeIndex       Int               @default(1)
+  symbol           String
+  category         String            @default("CRYPTO")
+  strategyId       String?
+  strategy         BacktestStrategy? @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  strategyCode     String            @default("PA_HTF_BREAKER_CONFIRM")
+  strategyName     String            @default("HTF POI + mLTF Breaker (MSB) Reversal")
+  status           String            @default("PENDING")
+  outcome          String            @default("OPEN")
+  direction        String
+  marketTrend      String            @default("BULLISH")
+  htfTrend         String?
+  trendAlignment   String            @default("WITH_TREND")
+  htfTimeframe     String            @default("4h")
+  executionTf      String            @default("1h")
+  mltfTimeframe    String?           @default("15m")
+  signalTime       DateTime          @default(now())
+  entryTime        DateTime?
+  exitTime         DateTime?
+  barsHeld         Int               @default(0)
+  session          String            @default("NY_AM")
+  dayOfWeek        String            @default("MON")
+  htfState         String?
+  htfPoiType       String?
+  rangeQuarter     String?
+  retracementMode  String?
+  msbBreakType     String?
+  confirmationType String            @default("BREAKER_MSB")
+  entryMode        String            @default("SINGLE_LIMIT")
+  scaledFillsJson  Json?
+  triggerRule      String            @default("")
+  paSetupTags      String[]          @default([])
+  entryPrice       Float
+  slPrice          Float
+  tpPrice          Float
+  tp1Price         Float?
+  tp2Price         Float?
+  tp3Price         Float?
+  partialExitsJson Json?
+  exitPrice        Float?
+  stopDistancePct  Float?
+  exitReason       String            @default("OPEN")
+  riskPerTradePct  Float             @default(1.0)
+  plannedRR        Float             @default(2.5)
+  realizedR        Float             @default(0)
+  maeR             Float?
+  mfeR             Float?
+  pnlUsd           Float             @default(0)
+  pnlPct           Float             @default(0)
+  setupGrade       String            @default("A+")
+  mistakeTag       String            @default("NONE")
+  note             String?           @db.Text
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([symbol, status])
+  @@index([trendAlignment])
+  @@index([confirmationType])
+}
+
+model MasterKingReport {
+  id                    String   @id @default(uuid())
+  jobId                 String?  @unique
+  title                 String
+  language              String   @default("TR")
+  summary               String   @db.Text
+  marketRegime          String   @default("NEUTRAL")
+  actionVerdict         String   @default("HOLD")
+  highlightsJson        Json?
+  contentMd             String   @db.Text
+  portfolioSnapshotJson Json?
+  customNote            String?  @db.Text
+  modelUsed             String   @default("MODEL_PLACEHOLDER_M533")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+
+

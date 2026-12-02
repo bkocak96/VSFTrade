@@ -1,0 +1,72 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Personal Database & Local Backups (Never commit personal data)
+database.json
+/backups/
+/releases/
+
+# Personal Media & Uploads (Trading Charts, PA Videos & Materials, Script Images)
+/public/uploads/
+
+# Generated Personal TA & FA PDF Reports
+/Analysis/
+
+# Local Agent Session IDs, Personal Capital Plan & Audit History
+/data/agent-registry.json
+/data/antigravity-ls-config.json
+/data/cro-reports.json
+/data/fa-scores-cache.json
+/data/backlog.md
+/data/*-capital-*.json
+
+# Personal Strategy Skills, Master Brain Atlas, PineScript Backups & User Stories
+/.agents/skills/monthly-*/
+/.agents/skills/role-trading-master-king/references/*_BRAIN_*.md
+/.agents/skills/**/*.pine
+/user-stories/
+
+# Personal CV, Slides & Personal Requests Directory (Never commit to GitHub)
+/personal_req*/
+/personal_req*/
+*_CV_*
+VSFTrade_Executive_Pitch_Deck_*

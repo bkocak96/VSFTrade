@@ -1,0 +1,568 @@
+/* ==========================================================================
+   VSFTrade 3rd Theme ("test" / UI: "Test") — Obsidian Swiss Noir
+   Zero-Card Boxless Obsidian Terminal (Bloomberg x Linear x Editorial Noir)
+   Strictly scoped to html.theme-noir / html[data-theme="dark"].
+   Does NOT touch Dark or Light themes.
+   ========================================================================== */
+html.theme-noir,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #06080d;
+  --foreground: #f1f5f9;
+  --card: transparent;
+  --card-foreground: #f1f5f9;
+  --popover: #080b12;
+  --popover-foreground: #f1f5f9;
+  --primary: #10b981;
+  --primary-foreground: #04060b;
+  --secondary: #0b0f18;
+  --secondary-foreground: #f1f5f9;
+  --muted: #090c13;
+  --muted-foreground: #8a99b2;
+  --accent: rgba(16, 185, 129, 0.1);
+  --accent-foreground: #f8fafc;
+  --destructive: #e11d48;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #10b981;
+  --sidebar: #05070c;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #04060b;
+  --sidebar-accent: rgba(16, 185, 129, 0.08);
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #10b981;
+}
+
+/* 1. Monolithic Obsidian Canvas + Top 2px Emerald Laser + Subtle Radial Depth */
+html.theme-noir body,
+html[data-theme="dark"] body {
+  background-color: #06080d !important;
+  background-image: radial-gradient(
+    ellipse 60% 240px at 16% 0%,
+    rgba(16, 185, 129, 0.075),
+    transparent 72%
+  ) !important;
+  background-repeat: no-repeat !important;
+  color: #f1f5f9 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.theme-noir body::before,
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #10b981 0%,
+    #34d399 18%,
+    rgba(16, 185, 129, 0.18) 48%,
+    transparent 100%
+  );
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Hide Dark theme's space-grid & quasar ambient glow overlays */
+html.theme-noir .pointer-events-none.fixed,
+html[data-theme="dark"] .pointer-events-none.fixed {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+html.theme-noir .min-h-screen,
+html[data-theme="dark"] .min-h-screen {
+  background-color: transparent !important;
+  color: #f1f5f9 !important;
+}
+
+html.theme-noir main,
+html[data-theme="dark"] main {
+  background-color: transparent !important;
+  color: #f1f5f9 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Zero-Card Boxless Flattening: remove shadows & rounded card shells */
+html.theme-noir main *,
+html[data-theme="dark"] main *,
+html.theme-noir aside *,
+html[data-theme="dark"] aside * {
+  box-shadow: none !important;
+}
+
+html.theme-noir main [class*="bg-[#040508]"],
+html.theme-noir main [class*="bg-[#04060B]"],
+html.theme-noir main [class*="bg-[#05070a]"],
+html.theme-noir main [class*="bg-[#050811]"],
+html.theme-noir main [class*="bg-[#06080c]"],
+html.theme-noir main [class*="bg-[#060911]"],
+html.theme-noir main [class*="bg-[#07090d]"],
+html.theme-noir main [class*="bg-[#07090e]"],
+html.theme-noir main [class*="bg-[#07090f]"],
+html.theme-noir main [class*="bg-[#070A12]"],
+html.theme-noir main [class*="bg-[#070B14]"],
+html.theme-noir main [class*="bg-[#070a12]"],
+html.theme-noir main [class*="bg-[#071211]"],
+html.theme-noir main [class*="bg-[#080C15]"],
+html.theme-noir main [class*="bg-[#080C16]"],
+html.theme-noir main [class*="bg-[#080a0e]"],
+html.theme-noir main [class*="bg-[#080a0f]"],
+html.theme-noir main [class*="bg-[#090a0f]"],
+html.theme-noir main [class*="bg-[#090b0f]"],
+html.theme-noir main [class*="bg-[#090b10]"],
+html.theme-noir main [class*="bg-[#090c12]"],
+html.theme-noir main [class*="bg-[#090d16]"],
+html.theme-noir main [class*="bg-[#0A0F1A]"],
+html.theme-noir main [class*="bg-[#0B101D]"],
+html.theme-noir main [class*="bg-[#0B101E]"],
+html.theme-noir main [class*="bg-[#0D1322]"],
+html.theme-noir main [class*="bg-[#0a0c12]"],
+html.theme-noir main [class*="bg-[#0a0d13]"],
+html.theme-noir main [class*="bg-[#0a0d14]"],
+html.theme-noir main [class*="bg-[#0b0d12]"],
+html.theme-noir main [class*="bg-[#0b0d13]"],
+html.theme-noir main [class*="bg-[#0b0e15]"],
+html.theme-noir main [class*="bg-[#0b0e16]"],
+html.theme-noir main [class*="bg-[#0b0f19]"],
+html.theme-noir main [class*="bg-[#0b101b]"],
+html.theme-noir main [class*="bg-[#0c0e13]"],
+html.theme-noir main [class*="bg-[#0c0e14]"],
+html.theme-noir main [class*="bg-[#0c0f17]"],
+html.theme-noir main [class*="bg-[#0c1017]"],
+html.theme-noir main [class*="bg-[#0c1018]"],
+html.theme-noir main [class*="bg-[#0c111d]"],
+html.theme-noir main [class*="bg-[#0d0f14]"],
+html.theme-noir main [class*="bg-[#0d1017]"],
+html.theme-noir main [class*="bg-[#0d1118]"],
+html.theme-noir main [class*="bg-[#0d111a]"],
+html.theme-noir main [class*="bg-[#0e1117]"],
+html.theme-noir main [class*="bg-[#0e1118]"],
+html.theme-noir main [class*="bg-[#0f131b]"],
+html.theme-noir main [class*="bg-[#0f131d]"],
+html.theme-noir main [class*="bg-[#10141d]"],
+html.theme-noir main [class*="bg-[#11141c]"],
+html.theme-noir main [class*="bg-[#11151e]"],
+html.theme-noir main [class*="bg-[#11151f]"],
+html.theme-noir main [class*="bg-[#111520]"],
+html.theme-noir main [class*="bg-[#111621]"],
+html.theme-noir main [class*="bg-[#11192C]"],
+html.theme-noir main [class*="bg-[#12101a]"],
+html.theme-noir main [class*="bg-[#12161f]"],
+html.theme-noir main [class*="bg-[#121620]"],
+html.theme-noir main [class*="bg-[#121722]"],
+html.theme-noir main [class*="bg-[#131722]"],
+html.theme-noir main [class*="bg-[#131822]"],
+html.theme-noir main [class*="bg-[#131823]"],
+html.theme-noir main [class*="bg-[#131C31]"],
+html.theme-noir main [class*="bg-[#131f36]"],
+html.theme-noir main [class*="bg-[#140910]"],
+html.theme-noir main [class*="bg-[#141108]"],
+html.theme-noir main [class*="bg-[#141821]"],
+html.theme-noir main [class*="bg-[#141822]"],
+html.theme-noir main [class*="bg-[#151821]"],
+html.theme-noir main [class*="bg-[#151923]"],
+html.theme-noir main [class*="bg-[#151924]"],
+html.theme-noir main [class*="bg-[#161b26]"],
+html.theme-noir main [class*="bg-[#182238]"],
+html.theme-noir main [class*="bg-[#1a202c]"],
+html.theme-noir main [class*="from-[#071914]"],
+html.theme-noir main [class*="from-[#081520]"],
+html.theme-noir main [class*="from-[#081915]"],
+html.theme-noir main [class*="from-[#0B101D]"],
+html.theme-noir main [class*="from-[#0D1424]"],
+html.theme-noir main [class*="from-[#0F172A]"],
+html.theme-noir main [class*="from-[#0b1724]"],
+html.theme-noir main [class*="from-[#0c1622]"],
+html.theme-noir main [class*="from-[#0d1017]"],
+html.theme-noir main [class*="from-[#0d1424]"],
+html.theme-noir main [class*="from-[#0e151d]"],
+html.theme-noir main [class*="from-[#0e161d]"],
+html.theme-noir main [class*="from-[#111827]"],
+html.theme-noir main [class*="from-[#161F33]"],
+html.theme-noir main [class*="from-[#1b1610]"],
+html.theme-noir main [class*="via-[#070A12]"],
+html.theme-noir main [class*="via-[#08131d]"],
+html.theme-noir main [class*="via-[#090E1A]"],
+html.theme-noir main [class*="via-[#09121C]"],
+html.theme-noir main [class*="via-[#0A0F1A]"],
+html.theme-noir main [class*="via-[#0B101C]"],
+html.theme-noir main [class*="via-[#0B101D]"],
+html.theme-noir main [class*="via-[#0E1628]"],
+html.theme-noir main [class*="via-[#0d1017]"],
+html.theme-noir main [class*="via-[#0e1514]"],
+html.theme-noir main [class*="via-[#0e1628]"],
+html.theme-noir main [class*="via-[#0e1917]"],
+html.theme-noir main [class*="via-[#101329]"],
+html.theme-noir main [class*="via-[#111a2e]"],
+html.theme-noir main [class*="via-[#12100B]"],
+html.theme-noir main [class*="via-[#15120c]"],
+html.theme-noir main [class*="via-[#1a150c]"],
+html.theme-noir main [class*="to-[#060911]"],
+html.theme-noir main [class*="to-[#070A12]"],
+html.theme-noir main [class*="to-[#070B12]"],
+html.theme-noir main [class*="to-[#070B14]"],
+html.theme-noir main [class*="to-[#071914]"],
+html.theme-noir main [class*="to-[#080C15]"],
+html.theme-noir main [class*="to-[#080d18]"],
+html.theme-noir main [class*="to-[#0A101E]"],
+html.theme-noir main [class*="to-[#0B101D]"],
+html.theme-noir main [class*="to-[#0b0d12]"],
+html.theme-noir main [class*="to-[#0d1017]"],
+html.theme-noir main [class*="to-[#0d1424]"],
+html.theme-noir main [class*="to-[#111520]"],
+html.theme-noir main [class*="from-slate-9"],
+html.theme-noir main [class*="from-zinc-9"],
+html.theme-noir main [class*="from-emerald-9"],
+html.theme-noir main [class*="from-amber-9"],
+html.theme-noir main [class*="from-cyan-9"],
+html.theme-noir main [class*="from-rose-9"],
+html.theme-noir main [class*="from-blue-9"],
+html.theme-noir main [class*="from-indigo-9"],
+html.theme-noir main [class*="from-violet-9"],
+html.theme-noir main [class*="via-amber-9"],
+html.theme-noir main [class*="via-emerald-9"],
+html.theme-noir main [class*="via-rose-9"],
+html.theme-noir main [class*="to-slate-9"],
+html.theme-noir main [class*="to-zinc-9"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+/* Flatten rounded card containers into Swiss Hairline strips (zero border-radius) */
+html.theme-noir main div[class*="rounded-2xl"],
+html[data-theme="dark"] main div[class*="rounded-2xl"],
+html.theme-noir main div[class*="rounded-xl"],
+html[data-theme="dark"] main div[class*="rounded-xl"],
+html.theme-noir main section[class*="rounded-2xl"],
+html[data-theme="dark"] main section[class*="rounded-2xl"],
+html.theme-noir main section[class*="rounded-xl"],
+html[data-theme="dark"] main section[class*="rounded-xl"],
+html.theme-noir main article[class*="rounded-2xl"],
+html[data-theme="dark"] main article[class*="rounded-2xl"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* KPI Metric Ribbons inside multi-column grids: hairline top/bottom + hover emerald laser */
+html.theme-noir main div[class*="grid-cols-"] > div[class*="rounded-"],
+html[data-theme="dark"] main div[class*="grid-cols-"] > div[class*="rounded-"] {
+  border-radius: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-right: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: border-top-color 150ms ease, background-color 150ms ease;
+}
+
+html.theme-noir main div[class*="grid-cols-"] > div[class*="rounded-"]:hover,
+html[data-theme="dark"] main div[class*="grid-cols-"] > div[class*="rounded-"]:hover {
+  border-top: 2px solid #10b981 !important;
+  background-color: rgba(255, 255, 255, 0.018) !important;
+}
+
+/* Swiss Hairline Borders */
+html.theme-noir [class*="border-[#1E293B]"],
+html.theme-noir [class*="border-[#1e293b]"],
+html.theme-noir [class*="border-slate-800"],
+html.theme-noir [class*="border-zinc-800"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 3. Architectural Left Rail (Sidebar) */
+html.theme-noir aside,
+html[data-theme="dark"] aside {
+  background-color: #05070c !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: none !important;
+}
+
+html.theme-noir aside nav button,
+html[data-theme="dark"] aside nav button {
+  border-radius: 0 !important;
+  border: none !important;
+  border-left: 2px solid transparent !important;
+  background-color: transparent !important;
+  color: #8a99b2 !important;
+}
+
+html.theme-noir aside nav button:hover,
+html[data-theme="dark"] aside nav button:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  color: #f8fafc !important;
+}
+
+html.theme-noir aside nav button[class*="emerald-500/50"],
+html[data-theme="dark"] aside nav button[class*="emerald-500/50"] {
+  border-left: 2px solid #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.07) !important;
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+/* 4. Flat Underline Top Tab Bar (Zero Pills) */
+html.theme-noir [role="tablist"],
+html[data-theme="dark"] [role="tablist"] {
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 1.25rem !important;
+}
+
+html.theme-noir [role="tab"],
+html[data-theme="dark"] [role="tab"] {
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background-color: transparent !important;
+  color: #8a99b2 !important;
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+html.theme-noir [role="tab"]:hover,
+html[data-theme="dark"] [role="tab"]:hover {
+  color: #f8fafc !important;
+}
+
+html.theme-noir [role="tab"][aria-selected="true"],
+html[data-theme="dark"] [role="tab"][aria-selected="true"] {
+  border-bottom: 2px solid #10b981 !important;
+  background-color: transparent !important;
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Top-Right Sharp Switchers (Dark | Light | Test & ENG | TR) */
+html.theme-noir header [role="group"],
+html[data-theme="dark"] header [role="group"] {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 2px !important;
+  padding: 2px !important;
+}
+
+html.theme-noir header [role="group"] button,
+html[data-theme="dark"] header [role="group"] button {
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+  color: #8a99b2 !important;
+}
+
+html.theme-noir header [role="group"] button:hover,
+html[data-theme="dark"] header [role="group"] button:hover {
+  color: #f8fafc !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html.theme-noir header [role="group"] button[aria-pressed="true"],
+html[data-theme="dark"] header [role="group"] button[aria-pressed="true"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: transparent !important;
+  border-bottom: 2px solid #10b981 !important;
+  color: #34d399 !important;
+}
+
+html.theme-noir header [role="group"] button[aria-pressed="true"] svg,
+html.theme-noir header [role="group"] button[aria-pressed="true"] span,
+html[data-theme="dark"] header [role="group"] button[aria-pressed="true"] svg,
+html[data-theme="dark"] header [role="group"] button[aria-pressed="true"] span {
+  color: #34d399 !important;
+}
+
+/* 6. Sharp 2px Action Buttons & High-Contrast Guarantee */
+html.theme-noir main button,
+html[data-theme="dark"] main button {
+  border-radius: 2px !important;
+}
+
+html.theme-noir button[class*="bg-emerald-500/"] {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #34d399 !important;
+}
+html.theme-noir button[class*="bg-emerald-500/"] svg,
+html.theme-noir button[class*="bg-emerald-500/"] span {
+  color: #34d399 !important;
+}
+
+html.theme-noir button[class*="bg-rose-500/"],
+html.theme-noir button[class*="bg-red-500/"] {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  color: #fb7185 !important;
+}
+html.theme-noir button[class*="bg-rose-500/"] svg,
+html.theme-noir button[class*="bg-rose-500/"] span,
+html.theme-noir button[class*="bg-red-500/"] svg,
+html.theme-noir button[class*="bg-red-500/"] span {
+  color: #fb7185 !important;
+}
+
+html.theme-noir button[class*="bg-cyan-500/"],
+html.theme-noir button[class*="bg-blue-500/"] {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #38bdf8 !important;
+}
+
+html.theme-noir button[class*="bg-amber-500/"] {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  color: #fbbf24 !important;
+}
+
+html.theme-noir button[class*="bg-emerald-600"] {
+  background-color: #10b981 !important;
+  color: #04060b !important;
+  font-weight: 700 !important;
+}
+html.theme-noir button[class*="bg-emerald-600"] * {
+  color: #04060b !important;
+}
+
+html.theme-noir button[class*="bg-rose-600"],
+html.theme-noir button[class*="bg-red-600"] {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+}
+html.theme-noir button[class*="bg-rose-600"] *,
+html.theme-noir button[class*="bg-red-600"] * {
+  color: #ffffff !important;
+}
+
+/* 7. Sharp Inputs, Selects, Textareas & Library Code Blocks */
+html.theme-noir input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html.theme-noir select,
+html[data-theme="dark"] select,
+html.theme-noir textarea,
+html[data-theme="dark"] textarea {
+  border-radius: 2px !important;
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+}
+
+html.theme-noir input:focus,
+html[data-theme="dark"] input:focus,
+html.theme-noir select:focus,
+html[data-theme="dark"] select:focus,
+html.theme-noir textarea:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: #10b981 !important;
+  outline: none !important;
+}
+
+html.theme-noir pre,
+html[data-theme="dark"] pre {
+  background-color: #090d16 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 2px solid #10b981 !important;
+  border-radius: 0 !important;
+  color: #e2e8f0 !important;
+}
+
+html.theme-noir code,
+html[data-theme="dark"] code {
+  color: #e2e8f0 !important;
+}
+
+/* 8. Glassmorphism 2.0 Modals & Scrim */
+html.theme-noir .fixed.inset-0[class*="bg-black"],
+html[data-theme="dark"] .fixed.inset-0[class*="bg-black"] {
+  background-color: rgba(2, 4, 8, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+html.theme-noir [role="dialog"],
+html[data-theme="dark"] [role="dialog"] {
+  background-color: rgba(8, 11, 18, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  border-top: 2px solid #10b981 !important;
+  border-radius: 2px !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* 9. Bloomberg Precision Flat Tables (LAST IN CASCADE with high specificity) */
+html.theme-noir table,
+html[data-theme="dark"] table {
+  border-collapse: collapse !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html.theme-noir table thead,
+html[data-theme="dark"] table thead,
+html.theme-noir table thead tr,
+html[data-theme="dark"] table thead tr,
+html.theme-noir table thead th,
+html[data-theme="dark"] table thead th,
+html.theme-noir table thead th[class*="bg-"],
+html[data-theme="dark"] table thead th[class*="bg-"] {
+  background-color: #090c13 !important;
+  background-image: none !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.06em !important;
+}
+
+html.theme-noir table thead th[class*="text-"],
+html[data-theme="dark"] table thead th[class*="text-"],
+html.theme-noir table thead tr[class*="text-"] th,
+html[data-theme="dark"] table thead tr[class*="text-"] th,
+html.theme-noir table thead th *,
+html[data-theme="dark"] table thead th *,
+html.theme-noir table thead th *[class*="text-"],
+html[data-theme="dark"] table thead th *[class*="text-"] {
+  color: #94a3b8 !important;
+}
+
+html.theme-noir table tbody tr,
+html[data-theme="dark"] table tbody tr {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055) !important;
+  transition: background-color 120ms ease;
+}
+
+html.theme-noir table tbody tr:hover,
+html[data-theme="dark"] table tbody tr:hover {
+  background-color: #0d121c !important;
+}
+
+html.theme-noir table tbody tr:hover td:first-child,
+html[data-theme="dark"] table tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 #10b981 !important;
+}
+
+html.theme-noir table tbody td,
+html[data-theme="dark"] table tbody td {
+  border-color: rgba(255, 255, 255, 0.055) !important;
+}
+
+/* 10. Trading Journal Status Column Filter Popover (Obsidian Swiss Noir) */
+html.theme-noir .sf-status-filter-popover,
+html[data-theme="dark"] .sf-status-filter-popover {
+  background-color: #0d121c !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 2px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72) !important;
+}
+
+html.theme-noir .sf-status-filter-popover button:hover,
+html[data-theme="dark"] .sf-status-filter-popover button:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}

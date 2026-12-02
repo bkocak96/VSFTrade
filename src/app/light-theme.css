@@ -1,0 +1,719 @@
+/* ==========================================================================
+   VSFTrade "Light" Theme — Alabaster Swiss Light
+   Exact light counterpart of Obsidian Swiss Noir:
+   Pure White #FFFFFF Canvas | #FAFAFC Left Rail | Top 2px Emerald Laser
+   Zero-Card Boxless Swiss Hairline Grid | Tabular Nums | Status Row Gradients
+   Strictly scoped to html.theme-light / html[data-theme="light"].
+   ========================================================================== */
+html.theme-light,
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: transparent;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f172a;
+  --primary-foreground: #ffffff;
+  --secondary: #f8fafc;
+  --secondary-foreground: #0f172a;
+  --muted: #f8fafc;
+  --muted-foreground: #475569;
+  --accent: rgba(16, 185, 129, 0.08);
+  --accent-foreground: #0f172a;
+  --destructive: #be123c;
+  --border: rgba(15, 23, 42, 0.09);
+  --input: rgba(15, 23, 42, 0.14);
+  --ring: #10b981;
+  --sidebar: #fafafc;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(16, 185, 129, 0.08);
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: rgba(15, 23, 42, 0.08);
+  --sidebar-ring: #10b981;
+}
+
+/* 1. Monolithic Alabaster Canvas + Top 2px Emerald Laser + Subtle Radial Glow */
+html.theme-light body,
+html[data-theme="light"] body {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(
+    ellipse 60% 240px at 16% 0%,
+    rgba(16, 185, 129, 0.05),
+    transparent 72%
+  ) !important;
+  background-repeat: no-repeat !important;
+  color: #0f172a !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.theme-light body::before,
+html[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #10b981 0%,
+    #059669 20%,
+    rgba(16, 185, 129, 0.2) 50%,
+    transparent 100%
+  );
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Hide Dark theme's space-grid & quasar ambient glow overlays */
+html.theme-light .pointer-events-none.fixed,
+html[data-theme="light"] .pointer-events-none.fixed {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+html.theme-light .min-h-screen,
+html[data-theme="light"] .min-h-screen {
+  background-color: transparent !important;
+  color: #0f172a !important;
+}
+
+html.theme-light main,
+html[data-theme="light"] main {
+  background-color: transparent !important;
+  color: #0f172a !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Zero-Card Boxless Flattening: remove shadows, dark hexes, dark gradients & rounded card shells */
+html.theme-light main *,
+html[data-theme="light"] main *,
+html.theme-light aside *,
+html[data-theme="light"] aside * {
+  box-shadow: none !important;
+}
+
+html.theme-light [class*="bg-[#040508]"],
+html.theme-light [class*="bg-[#04060B]"],
+html.theme-light [class*="bg-[#05070a]"],
+html.theme-light [class*="bg-[#050811]"],
+html.theme-light [class*="bg-[#06080c]"],
+html.theme-light [class*="bg-[#060911]"],
+html.theme-light [class*="bg-[#07090d]"],
+html.theme-light [class*="bg-[#07090e]"],
+html.theme-light [class*="bg-[#07090f]"],
+html.theme-light [class*="bg-[#070A12]"],
+html.theme-light [class*="bg-[#070B14]"],
+html.theme-light [class*="bg-[#070a12]"],
+html.theme-light [class*="bg-[#071211]"],
+html.theme-light [class*="bg-[#080C15]"],
+html.theme-light [class*="bg-[#080C16]"],
+html.theme-light [class*="bg-[#080a0e]"],
+html.theme-light [class*="bg-[#080a0f]"],
+html.theme-light [class*="bg-[#090a0f]"],
+html.theme-light [class*="bg-[#090b0f]"],
+html.theme-light [class*="bg-[#090b10]"],
+html.theme-light [class*="bg-[#090c12]"],
+html.theme-light [class*="bg-[#090d16]"],
+html.theme-light [class*="bg-[#0A0F1A]"],
+html.theme-light [class*="bg-[#0B101D]"],
+html.theme-light [class*="bg-[#0B101E]"],
+html.theme-light [class*="bg-[#0D1322]"],
+html.theme-light [class*="bg-[#0a0c12]"],
+html.theme-light [class*="bg-[#0a0d13]"],
+html.theme-light [class*="bg-[#0a0d14]"],
+html.theme-light [class*="bg-[#0b0d12]"],
+html.theme-light [class*="bg-[#0b0d13]"],
+html.theme-light [class*="bg-[#0b0e15]"],
+html.theme-light [class*="bg-[#0b0e16]"],
+html.theme-light [class*="bg-[#0b0f19]"],
+html.theme-light [class*="bg-[#0b101b]"],
+html.theme-light [class*="bg-[#0c0e13]"],
+html.theme-light [class*="bg-[#0c0e14]"],
+html.theme-light [class*="bg-[#0c0f17]"],
+html.theme-light [class*="bg-[#0c1017]"],
+html.theme-light [class*="bg-[#0c1018]"],
+html.theme-light [class*="bg-[#0c111d]"],
+html.theme-light [class*="bg-[#0d0f14]"],
+html.theme-light [class*="bg-[#0d1017]"],
+html.theme-light [class*="bg-[#0d1118]"],
+html.theme-light [class*="bg-[#0d111a]"],
+html.theme-light [class*="bg-[#0e1117]"],
+html.theme-light [class*="bg-[#0e1118]"],
+html.theme-light [class*="bg-[#0f131b]"],
+html.theme-light [class*="bg-[#0f131d]"],
+html.theme-light [class*="bg-[#10141d]"],
+html.theme-light [class*="bg-[#11141c]"],
+html.theme-light [class*="bg-[#11151e]"],
+html.theme-light [class*="bg-[#11151f]"],
+html.theme-light [class*="bg-[#111520]"],
+html.theme-light [class*="bg-[#111621]"],
+html.theme-light [class*="bg-[#11192C]"],
+html.theme-light [class*="bg-[#12101a]"],
+html.theme-light [class*="bg-[#12161f]"],
+html.theme-light [class*="bg-[#121620]"],
+html.theme-light [class*="bg-[#121722]"],
+html.theme-light [class*="bg-[#131722]"],
+html.theme-light [class*="bg-[#131822]"],
+html.theme-light [class*="bg-[#131823]"],
+html.theme-light [class*="bg-[#131C31]"],
+html.theme-light [class*="bg-[#131f36]"],
+html.theme-light [class*="bg-[#140910]"],
+html.theme-light [class*="bg-[#141108]"],
+html.theme-light [class*="bg-[#141821]"],
+html.theme-light [class*="bg-[#141822]"],
+html.theme-light [class*="bg-[#151821]"],
+html.theme-light [class*="bg-[#151923]"],
+html.theme-light [class*="bg-[#151924]"],
+html.theme-light [class*="bg-[#161b26]"],
+html.theme-light [class*="bg-[#182238]"],
+html.theme-light [class*="bg-[#1a202c]"],
+html.theme-light [class*="bg-slate-9"],
+html.theme-light [class*="bg-slate-8"],
+html.theme-light [class*="bg-zinc-9"],
+html.theme-light [class*="bg-zinc-8"],
+html.theme-light [class*="bg-neutral-9"],
+html.theme-light [class*="bg-gray-9"],
+html.theme-light [class*="bg-black"]:not(.fixed),
+html.theme-light [class*="from-[#071914]"],
+html.theme-light [class*="from-[#081520]"],
+html.theme-light [class*="from-[#081915]"],
+html.theme-light [class*="from-[#0B101D]"],
+html.theme-light [class*="from-[#0D1424]"],
+html.theme-light [class*="from-[#0F172A]"],
+html.theme-light [class*="from-[#0b1724]"],
+html.theme-light [class*="from-[#0c1622]"],
+html.theme-light [class*="from-[#0d1017]"],
+html.theme-light [class*="from-[#0d1424]"],
+html.theme-light [class*="from-[#0e151d]"],
+html.theme-light [class*="from-[#0e161d]"],
+html.theme-light [class*="from-[#111827]"],
+html.theme-light [class*="from-[#161F33]"],
+html.theme-light [class*="from-[#1b1610]"],
+html.theme-light [class*="via-[#070A12]"],
+html.theme-light [class*="via-[#08131d]"],
+html.theme-light [class*="via-[#090E1A]"],
+html.theme-light [class*="via-[#09121C]"],
+html.theme-light [class*="via-[#0A0F1A]"],
+html.theme-light [class*="via-[#0B101C]"],
+html.theme-light [class*="via-[#0B101D]"],
+html.theme-light [class*="via-[#0E1628]"],
+html.theme-light [class*="via-[#0d1017]"],
+html.theme-light [class*="via-[#0e1514]"],
+html.theme-light [class*="via-[#0e1628]"],
+html.theme-light [class*="via-[#0e1917]"],
+html.theme-light [class*="via-[#101329]"],
+html.theme-light [class*="via-[#111a2e]"],
+html.theme-light [class*="via-[#12100B]"],
+html.theme-light [class*="via-[#15120c]"],
+html.theme-light [class*="via-[#1a150c]"],
+html.theme-light [class*="to-[#060911]"],
+html.theme-light [class*="to-[#070A12]"],
+html.theme-light [class*="to-[#070B12]"],
+html.theme-light [class*="to-[#070B14]"],
+html.theme-light [class*="to-[#071914]"],
+html.theme-light [class*="to-[#080C15]"],
+html.theme-light [class*="to-[#080d18]"],
+html.theme-light [class*="to-[#0A101E]"],
+html.theme-light [class*="to-[#0B101D]"],
+html.theme-light [class*="to-[#0b0d12]"],
+html.theme-light [class*="to-[#0d1017]"],
+html.theme-light [class*="to-[#0d1424]"],
+html.theme-light [class*="to-[#111520]"],
+html.theme-light [class*="from-slate-9"],
+html.theme-light [class*="from-zinc-9"],
+html.theme-light [class*="from-emerald-9"],
+html.theme-light [class*="from-amber-9"],
+html.theme-light [class*="from-cyan-9"],
+html.theme-light [class*="from-rose-9"],
+html.theme-light [class*="from-blue-9"],
+html.theme-light [class*="from-indigo-9"],
+html.theme-light [class*="from-violet-9"],
+html.theme-light [class*="via-amber-9"],
+html.theme-light [class*="via-emerald-9"],
+html.theme-light [class*="via-rose-9"],
+html.theme-light [class*="to-slate-9"],
+html.theme-light [class*="to-zinc-9"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+/* Flatten rounded card containers into Swiss Hairline strips (zero border-radius) */
+html.theme-light main div[class*="rounded-2xl"],
+html[data-theme="light"] main div[class*="rounded-2xl"],
+html.theme-light main div[class*="rounded-xl"],
+html[data-theme="light"] main div[class*="rounded-xl"],
+html.theme-light main section[class*="rounded-2xl"],
+html[data-theme="light"] main section[class*="rounded-2xl"],
+html.theme-light main section[class*="rounded-xl"],
+html[data-theme="light"] main section[class*="rounded-xl"],
+html.theme-light main article[class*="rounded-2xl"],
+html[data-theme="light"] main article[class*="rounded-2xl"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+/* KPI Metric Ribbons inside multi-column grids: hairline top/bottom + hover emerald laser */
+html.theme-light main div[class*="grid-cols-"] > div[class*="rounded-"],
+html[data-theme="light"] main div[class*="grid-cols-"] > div[class*="rounded-"] {
+  border-radius: 0 !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-right: 0 !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+  transition: border-top-color 150ms ease, background-color 150ms ease;
+}
+
+html.theme-light main div[class*="grid-cols-"] > div[class*="rounded-"]:hover,
+html[data-theme="light"] main div[class*="grid-cols-"] > div[class*="rounded-"]:hover {
+  border-top: 2px solid #10b981 !important;
+  background-color: #f8fafc !important;
+}
+
+/* Swiss Hairline Borders */
+html.theme-light [class*="border-[#1E293B]"],
+html.theme-light [class*="border-[#1e293b]"],
+html.theme-light [class*="border-slate-800"],
+html.theme-light [class*="border-slate-700"],
+html.theme-light [class*="border-zinc-800"],
+html.theme-light [class*="border-zinc-700"] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* 3. High-Contrast Ink Hierarchy for Pure White Alabaster */
+html.theme-light [class*="text-white"],
+html.theme-light [class*="text-slate-100"],
+html.theme-light [class*="text-slate-200"],
+html.theme-light [class*="text-zinc-100"],
+html.theme-light [class*="text-zinc-200"] {
+  color: #0f172a !important;
+}
+
+html.theme-light [class*="text-slate-300"],
+html.theme-light [class*="text-zinc-300"] {
+  color: #1e293b !important;
+}
+
+html.theme-light [class*="text-slate-400"],
+html.theme-light [class*="text-zinc-400"] {
+  color: #475569 !important;
+}
+
+html.theme-light [class*="text-slate-500"],
+html.theme-light [class*="text-zinc-500"] {
+  color: #64748b !important;
+}
+
+html.theme-light [class*="text-emerald-100"],
+html.theme-light [class*="text-emerald-200"],
+html.theme-light [class*="text-emerald-300"],
+html.theme-light [class*="text-emerald-400"],
+html.theme-light [class*="text-teal-200"],
+html.theme-light [class*="text-teal-300"],
+html.theme-light [class*="text-teal-400"] {
+  color: #047857 !important;
+}
+
+html.theme-light [class*="text-cyan-100"],
+html.theme-light [class*="text-cyan-200"],
+html.theme-light [class*="text-cyan-300"],
+html.theme-light [class*="text-cyan-400"],
+html.theme-light [class*="text-sky-200"],
+html.theme-light [class*="text-sky-300"],
+html.theme-light [class*="text-sky-400"],
+html.theme-light [class*="text-blue-100"],
+html.theme-light [class*="text-blue-200"],
+html.theme-light [class*="text-blue-300"],
+html.theme-light [class*="text-blue-400"] {
+  color: #1e4b85 !important;
+}
+
+html.theme-light [class*="text-rose-100"],
+html.theme-light [class*="text-rose-200"],
+html.theme-light [class*="text-rose-300"],
+html.theme-light [class*="text-rose-400"],
+html.theme-light [class*="text-red-100"],
+html.theme-light [class*="text-red-200"],
+html.theme-light [class*="text-red-300"],
+html.theme-light [class*="text-red-400"] {
+  color: #be123c !important;
+}
+
+html.theme-light [class*="text-amber-100"],
+html.theme-light [class*="text-amber-200"],
+html.theme-light [class*="text-amber-300"],
+html.theme-light [class*="text-amber-400"],
+html.theme-light [class*="text-yellow-100"],
+html.theme-light [class*="text-yellow-200"],
+html.theme-light [class*="text-yellow-300"],
+html.theme-light [class*="text-yellow-400"] {
+  color: #b45309 !important;
+}
+
+html.theme-light [class*="text-violet-100"],
+html.theme-light [class*="text-violet-200"],
+html.theme-light [class*="text-violet-300"],
+html.theme-light [class*="text-violet-400"],
+html.theme-light [class*="text-purple-100"],
+html.theme-light [class*="text-purple-200"],
+html.theme-light [class*="text-purple-300"],
+html.theme-light [class*="text-purple-400"],
+html.theme-light [class*="text-indigo-100"],
+html.theme-light [class*="text-indigo-200"],
+html.theme-light [class*="text-indigo-300"],
+html.theme-light [class*="text-indigo-400"] {
+  color: #5b21b6 !important;
+}
+
+/* 4. Architectural Left Rail (Sidebar) */
+html.theme-light aside,
+html[data-theme="light"] aside {
+  background-color: #fafafc !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+html.theme-light aside nav button,
+html[data-theme="light"] aside nav button {
+  border-radius: 0 !important;
+  border: none !important;
+  border-left: 2px solid transparent !important;
+  background-color: transparent !important;
+  color: #475569 !important;
+}
+
+html.theme-light aside nav button:hover,
+html[data-theme="light"] aside nav button:hover {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+  color: #0f172a !important;
+}
+
+html.theme-light aside nav button[class*="emerald-500/50"],
+html[data-theme="light"] aside nav button[class*="emerald-500/50"] {
+  border-left: 2px solid #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Flat Underline Top Tab Bar (Zero Pills) */
+html.theme-light [role="tablist"],
+html[data-theme="light"] [role="tablist"] {
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 1.25rem !important;
+}
+
+html.theme-light [role="tab"],
+html[data-theme="light"] [role="tab"] {
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background-color: transparent !important;
+  color: #475569 !important;
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+html.theme-light [role="tab"]:hover,
+html[data-theme="light"] [role="tab"]:hover {
+  color: #0f172a !important;
+}
+
+html.theme-light [role="tab"][aria-selected="true"],
+html[data-theme="light"] [role="tab"][aria-selected="true"] {
+  border-bottom: 2px solid #10b981 !important;
+  background-color: transparent !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+/* 6. Top-Right Sharp Switchers (Dark | Light & ENG | TR) */
+html.theme-light header [role="group"],
+html[data-theme="light"] header [role="group"] {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 2px !important;
+  padding: 2px !important;
+}
+
+html.theme-light header [role="group"] button,
+html[data-theme="light"] header [role="group"] button {
+  border-radius: 2px !important;
+  border: 1px solid transparent !important;
+  background-color: transparent !important;
+  color: #475569 !important;
+}
+
+html.theme-light header [role="group"] button:hover,
+html[data-theme="light"] header [role="group"] button:hover {
+  color: #0f172a !important;
+  background-color: #f8fafc !important;
+}
+
+html.theme-light header [role="group"] button[aria-pressed="true"],
+html[data-theme="light"] header [role="group"] button[aria-pressed="true"] {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border-color: transparent !important;
+  border-bottom: 2px solid #10b981 !important;
+  color: #065f46 !important;
+}
+
+html.theme-light header [role="group"] button[aria-pressed="true"] svg,
+html.theme-light header [role="group"] button[aria-pressed="true"] span,
+html[data-theme="light"] header [role="group"] button[aria-pressed="true"] svg,
+html[data-theme="light"] header [role="group"] button[aria-pressed="true"] span {
+  color: #065f46 !important;
+}
+
+/* 7. Sharp 2px Action Buttons & High-Contrast Guarantee */
+html.theme-light main button,
+html[data-theme="light"] main button {
+  border-radius: 2px !important;
+}
+
+html.theme-light button[class*="bg-emerald-500/"] {
+  background-color: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+}
+html.theme-light button[class*="bg-emerald-500/"] svg,
+html.theme-light button[class*="bg-emerald-500/"] span {
+  color: #065f46 !important;
+}
+
+html.theme-light button[class*="bg-rose-500/"],
+html.theme-light button[class*="bg-red-500/"] {
+  background-color: #fff1f2 !important;
+  border-color: #f43f5e !important;
+  color: #9f1239 !important;
+}
+html.theme-light button[class*="bg-rose-500/"] svg,
+html.theme-light button[class*="bg-rose-500/"] span,
+html.theme-light button[class*="bg-red-500/"] svg,
+html.theme-light button[class*="bg-red-500/"] span {
+  color: #9f1239 !important;
+}
+
+html.theme-light button[class*="bg-cyan-500/"],
+html.theme-light button[class*="bg-blue-500/"] {
+  background-color: #eff6ff !important;
+  border-color: #3b82f6 !important;
+  color: #1e4b85 !important;
+}
+html.theme-light button[class*="bg-cyan-500/"] svg,
+html.theme-light button[class*="bg-cyan-500/"] span,
+html.theme-light button[class*="bg-blue-500/"] svg,
+html.theme-light button[class*="bg-blue-500/"] span {
+  color: #1e4b85 !important;
+}
+
+html.theme-light button[class*="bg-amber-500/"] {
+  background-color: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #92400e !important;
+}
+html.theme-light button[class*="bg-amber-500/"] svg,
+html.theme-light button[class*="bg-amber-500/"] span {
+  color: #92400e !important;
+}
+
+html.theme-light button[class*="bg-violet-500/"],
+html.theme-light button[class*="bg-indigo-500/"],
+html.theme-light button[class*="bg-purple-500/"] {
+  background-color: #f5f3ff !important;
+  border-color: #8b5cf6 !important;
+  color: #5b21b6 !important;
+}
+
+html.theme-light button[class*="bg-emerald-600"],
+html.theme-light button[class*="bg-teal-600"],
+html.theme-light button[class*="bg-cyan-600"],
+html.theme-light button[class*="bg-blue-600"],
+html.theme-light button[class*="bg-indigo-600"],
+html.theme-light button[class*="bg-violet-600"],
+html.theme-light button[class*="bg-rose-600"],
+html.theme-light button[class*="bg-red-600"],
+html.theme-light button[class*="bg-amber-600"],
+html.theme-light button[class*="from-emerald-500"],
+html.theme-light button[class*="from-emerald-600"],
+html.theme-light button[class*="from-cyan-500"],
+html.theme-light button[class*="from-blue-600"],
+html.theme-light button[class*="from-rose-600"] {
+  color: #ffffff !important;
+}
+
+html.theme-light button[class*="bg-emerald-600"] *,
+html.theme-light button[class*="bg-teal-600"] *,
+html.theme-light button[class*="bg-cyan-600"] *,
+html.theme-light button[class*="bg-blue-600"] *,
+html.theme-light button[class*="bg-indigo-600"] *,
+html.theme-light button[class*="bg-violet-600"] *,
+html.theme-light button[class*="bg-rose-600"] *,
+html.theme-light button[class*="bg-red-600"] *,
+html.theme-light button[class*="bg-amber-600"] *,
+html.theme-light button[class*="from-emerald-500"] *,
+html.theme-light button[class*="from-emerald-600"] *,
+html.theme-light button[class*="from-cyan-500"] *,
+html.theme-light button[class*="from-blue-600"] *,
+html.theme-light button[class*="from-rose-600"] * {
+  color: #ffffff !important;
+}
+
+/* 8. Sharp Inputs, Selects, Textareas & Library Code Blocks */
+html.theme-light input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+html.theme-light select,
+html[data-theme="light"] select,
+html.theme-light textarea,
+html[data-theme="light"] textarea {
+  border-radius: 2px !important;
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+html.theme-light input:focus,
+html[data-theme="light"] input:focus,
+html.theme-light select:focus,
+html[data-theme="light"] select:focus,
+html.theme-light textarea:focus,
+html[data-theme="light"] textarea:focus {
+  border-color: #10b981 !important;
+  outline: none !important;
+}
+
+html.theme-light input::placeholder,
+html[data-theme="light"] input::placeholder,
+html.theme-light textarea::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.theme-light pre,
+html[data-theme="light"] pre {
+  background-color: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-left: 2px solid #10b981 !important;
+  border-radius: 0 !important;
+  color: #0f172a !important;
+}
+
+html.theme-light code,
+html[data-theme="light"] code {
+  color: #0f172a !important;
+}
+
+/* 9. Frosted Glassmorphism 2.0 Light Modals & Scrim */
+html.theme-light .fixed.inset-0[class*="bg-black"],
+html[data-theme="light"] .fixed.inset-0[class*="bg-black"] {
+  background-color: rgba(15, 23, 42, 0.42) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+html.theme-light [role="dialog"],
+html[data-theme="light"] [role="dialog"] {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-top: 2px solid #10b981 !important;
+  border-radius: 2px !important;
+  color: #0f172a !important;
+  box-shadow: 0 20px 56px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* 10. Bloomberg Light Flat Tables (LAST IN CASCADE with high specificity) */
+html.theme-light table,
+html[data-theme="light"] table {
+  border-collapse: collapse !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html.theme-light table thead,
+html[data-theme="light"] table thead,
+html.theme-light table thead tr,
+html[data-theme="light"] table thead tr,
+html.theme-light table thead th,
+html[data-theme="light"] table thead th,
+html.theme-light table thead th[class*="bg-"],
+html[data-theme="light"] table thead th[class*="bg-"] {
+  background-color: #f8fafc !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.06em !important;
+}
+
+html.theme-light table thead th[class*="text-"],
+html[data-theme="light"] table thead th[class*="text-"],
+html.theme-light table thead tr[class*="text-"] th,
+html[data-theme="light"] table thead tr[class*="text-"] th,
+html.theme-light table thead th *,
+html[data-theme="light"] table thead th *,
+html.theme-light table thead th *[class*="text-"],
+html[data-theme="light"] table thead th *[class*="text-"] {
+  color: #0f172a !important;
+}
+
+html.theme-light table thead th input,
+html[data-theme="light"] table thead th input,
+html.theme-light table thead th select,
+html[data-theme="light"] table thead th select {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+html.theme-light table tbody tr,
+html[data-theme="light"] table tbody tr {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+  transition: background-color 120ms ease;
+}
+
+html.theme-light table tbody tr:hover,
+html[data-theme="light"] table tbody tr:hover {
+  background-color: #f8fafc !important;
+}
+
+html.theme-light table tbody tr:hover td:first-child,
+html[data-theme="light"] table tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 #10b981 !important;
+}
+
+html.theme-light table tbody td,
+html[data-theme="light"] table tbody td {
+  border-color: rgba(15, 23, 42, 0.06) !important;
+  color: #1e293b !important;
+}
+
+/* 11. Trading Journal Status Column Filter Popover (Alabaster Swiss Light) */
+html.theme-light .sf-status-filter-popover,
+html[data-theme="light"] .sf-status-filter-popover {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 2px !important;
+  color: #0f172a !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.theme-light .sf-status-filter-popover button,
+html[data-theme="light"] .sf-status-filter-popover button {
+  color: #1e293b !important;
+}
+
+html.theme-light .sf-status-filter-popover button:hover,
+html[data-theme="light"] .sf-status-filter-popover button:hover {
+  background-color: #f8fafc !important;
+}
