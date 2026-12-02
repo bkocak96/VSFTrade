@@ -1,5 +1,9 @@
 # ⚡ VSF // Trade — 10-Agent Autonomous Orchestra & Quantitative Backtest/Livetest FinTech Terminal
 
+## 🎬 Full 2K Platform Walkthrough (EN / TR Subtitles)
+
+[![Watch the VSF Trade 2K Walkthrough on YouTube](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=HgMPcmp4Hkg)
+
 > **Version:** `3.1.0` | **Architecture:** 10-Agent Autonomous Orchestra & Full-Stack Quantitative Trading Platform  
 > **Tech Stack:** Next.js 16 (App Router) • TypeScript • React 19 • PostgreSQL • Prisma ORM (15 Models) • Google Antigravity • Gemini Vision API • Headless Chromium PDF Engine
 
