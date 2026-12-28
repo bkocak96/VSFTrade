@@ -1,0 +1,20 @@
+/* US-178: yasal sayfalar koyu temada da beyaz zemine siyah yazıyla yazdırılır. */
+@media print {
+  body:has([data-vsf-member="legal"]),
+  [data-vsf-member="legal"] {
+    background: #fff !important;
+  }
+  [data-vsf-member="legal"],
+  [data-vsf-member="legal"] * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+  }
+  body:has([data-vsf-member="legal"]) #vsf-gate-role {
+    display: none !important;
+  }
+  [data-vsf-member="legal"] section h2 {
+    break-after: avoid;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next*/
+next-env.d.ts.bak
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+backups/
+data/*
+!data/.gitkeep
+Analysis/
+exports/
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store

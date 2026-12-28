@@ -1,0 +1,19 @@
+{
+  "version": "4.0",
+  "mode": "fresh",
+  "data": {
+    "techAnalyses": [],
+    "fundamentals": [],
+    "paTopics": [],
+    "tvScripts": [],
+    "portfolioHoldings": [],
+    "portfolioTransactions": [],
+    "faSafetyScores": [],
+    "backtestStrategies": [],
+    "backtestRuns": [],
+    "backtestTrades": [],
+    "livetestTrades": [],
+    "marketDataSyncs": [],
+    "masterKingReports": []
+  }
+}

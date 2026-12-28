@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="VSF Trade">
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#0C0F16" stroke="#1E2738" stroke-width="10"/>
+  <polygon points="225.2,112 315.2,112 276.8,183.6 172.2,210.8" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="156,241 260.6,213.8 209.5,309.1 105,336.3" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="88.8,366.5 193.3,339.3 160.8,400 70.8,400" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="351.2,112 441.2,112 356,271 251.4,298.2" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="235.2,328.4 339.8,301.2 286.8,400 196.8,400" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+</svg>

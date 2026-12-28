@@ -1,0 +1,21 @@
+{
+  "name": "VSF Trade",
+  "short_name": "VSF Trade",
+  "description": "Crypto charts, scripts and a trading journal, built on price action and on-chain data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0F16",
+  "theme_color": "#0C0F16",
+  "icons": [
+    {
+      "src": "/vsf-app-icon.svg?v=6",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon.png?v=6",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

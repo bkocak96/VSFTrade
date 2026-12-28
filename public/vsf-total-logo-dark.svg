@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2360 440" fill="none" role="img" aria-label="VSF Trade">
+  <g transform="translate(-46,-36)">
+    <polygon points="225.2,112 315.2,112 276.8,183.6 172.2,210.8" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="156,241 260.6,213.8 209.5,309.1 105,336.3" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="88.8,366.5 193.3,339.3 160.8,400 70.8,400" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="351.2,112 441.2,112 356,271 251.4,298.2" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="235.2,328.4 339.8,301.2 286.8,400 196.8,400" fill="#1ECB85" stroke="#1ECB85" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <text x="515" y="353" font-family="'Plus Jakarta Sans', 'Segoe UI', Inter, Arial, sans-serif" font-size="366" font-weight="800" letter-spacing="-0.028em" fill="#FFFFFF">VSF Trade</text>
+</svg>

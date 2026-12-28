@@ -1,0 +1,22 @@
+{
+  "imagesPerRecord": 1000000000,
+  "imageFileBytes": 1000000000,
+  "memberImageBytes": 1000000000,
+  "totalImageBytes": 1000000000,
+  "journalRecordsPerTab": 1000000000,
+  "noteChars": 1000000000,
+  "holdings": 1000000000,
+  "lotsPerHolding": 1000000000,
+  "lotsTotal": 1000000000,
+  "newPerDay": 1000000000,
+  "writesPerMinute": 1000000000,
+  "ownerWritesPerMinute": 1000000000,
+  "imageBodyBytes": 1000000000,
+  "bodyBytes": 1000000000,
+  "members": 1000000000,
+  "requestsPerMinute": 1000000000,
+  "loginPerClient": 1000000000,
+  "loginTotal": 1000000000,
+  "loginWindowMinutes": 1000000000,
+  "trackedClients": 1000000000
+}
